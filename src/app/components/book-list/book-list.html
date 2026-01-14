@@ -1,0 +1,22 @@
+<div class="book-list-container">
+  <app-search-bar
+    (searchByTitle)="searchByTitle($event)"
+    (searchByYear)="searchByYear($event)">
+  </app-search-bar>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <div class="books-grid" *ngIf="!loading">
+    <div class="book-card" *ngFor="let book of booksList" (click)="viewDetails(book)">
+      <img
+        [src]="getCoverUrl(book.cover_id)"
+        [alt]="book.title"
+        *ngIf="book.cover_id"
+        class="book-cover">
+      <div class="book-info">
+        <h3>{{ book.title }}</h3>
+        <p *ngIf="book.first_publish_year">{{ book.first_publish_year }}</p>
+      </div>
+    </div>
+  </div>
+</div>
